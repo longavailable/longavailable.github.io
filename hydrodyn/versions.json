@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "released_at": "2026-12-06T15:29:10+08:00",
+  "released_at": "2026-12-07T01:33:58+08:00",
   "components": {
-    "backend": "1.6.4",
-    "frontend": "1.6.4",
-    "worker": "1.6.0",
+    "backend": "1.7.0",
+    "frontend": "1.7.0",
+    "worker": "1.7.0",
     "translator": "1.2.1"
   }
 }
