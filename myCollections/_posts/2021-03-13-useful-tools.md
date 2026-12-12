@@ -3,11 +3,11 @@ layout: post
 title:  Useful tools
 author: Bruce Liu
 #last update date
-date:   2026-05-28 00:50:00 +0800
+date:   2026-12-12 22:40:00 +0800
 #first published date
 published: 2021-03-13 10:10:00 +0800
 categories: [post]
-tags: [百度网盘, 网盘搜索, 网盘加速下载, Windows, Office]
+tags: [百度网盘, 网盘搜索, 网盘加速下载, Windows, Office, 网页应用]
 description: 
 header-image: 
 permalink: /useful-tools/
@@ -47,6 +47,7 @@ permalink: /useful-tools/
 | 证件照剪切制作工具[证件照大师](https://id-photo.cn/maker/) | <https://id-photo.cn/maker/> |
 | 手写体在线生成[第一字体转换器](http://m.diyiziti.com/shouxie) | <http://m.diyiziti.com/shouxie> |
 | 给图片添加GPS信息[Geotag Photo Editor Online](https://imglift.app/geotag) | <https://imglift.app/geotag> |
+| 3D模型工具集合[Shapeweld](https://shapeweld.com/zh) | <https://shapeweld.com/zh> |
 
 
 
