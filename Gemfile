@@ -35,3 +35,4 @@ gem "webrick"
 # Ruby 3.4 removed these from the default gem set; Jekyll needs them explicitly.
 gem "csv"
 gem "base64"
+gem "bigdecimal"

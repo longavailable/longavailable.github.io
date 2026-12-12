@@ -32,7 +32,7 @@ paginate: 10
 paginate_path: /page:num/
 
 # Build settings
-plugins::
+plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
