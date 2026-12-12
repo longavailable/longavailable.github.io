@@ -48,14 +48,6 @@ jobs:
           ruby-version: '3.4'
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 1 # Increment this number if you need to re-download cached gems
-      # TEMPORARY (remove before merging to main): capture the resolved lockfile.
-      - name: Upload resolved lockfile
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: resolved-lockfile
-          path: Gemfile.lock
-          if-no-files-found: warn
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
