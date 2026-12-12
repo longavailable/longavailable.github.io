@@ -36,3 +36,6 @@ gem "webrick"
 gem "csv"
 gem "base64"
 gem "bigdecimal"
+# Still a default gem in 3.4, but leaves the default set in Ruby 4.0.
+# jekyll-spaceship loads it, so depend on it explicitly to stay warning-free.
+gem "ostruct"

@@ -48,12 +48,7 @@ jobs:
           ruby-version: '3.4'
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 1 # Increment this number if you need to re-download cached gems
-      # TEMPORARY (remove before merging to main): prove how _config.yml is
-      # parsed and capture the freshly resolved Gemfile.lock.
-      - name: Debug config and capture lockfile
-        run: |
-          ruby -ryaml -e 'cfg = YAML.load_file("_config.yml"); puts "CONFIG KEYS: #{cfg.keys.sort.inspect}"; puts "PLUGINS: #{(cfg["plugins"] || cfg["plugins:"]).inspect}"'
-          bundle list
+      # TEMPORARY (remove before merging to main): capture the resolved lockfile.
       - name: Upload resolved lockfile
         if: always()
         uses: actions/upload-artifact@v7
