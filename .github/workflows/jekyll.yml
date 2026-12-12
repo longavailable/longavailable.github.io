@@ -29,8 +29,11 @@ concurrency:
 jobs:
   # Build job
   build:
-    # Pinned to 24.04: 'ubuntu-latest' now resolves to 26.04, where no prebuilt
-    # Ruby 3.1 toolcache exists (Ruby 3.1 is EOL), so ruby/setup-ruby aborts.
+    # Pinned to 24.04 on purpose. 'ubuntu-latest' resolves to 26.04, and
+    # ruby/ruby-builder publishes toolcache builds only for ubuntu-22.04 and
+    # ubuntu-24.04 — for *no* Ruby version does a 26.04 build exist, so
+    # ruby/setup-ruby aborts on 26.04 no matter which ruby-version is requested.
+    # Revisit once ruby-builder starts shipping ubuntu-26.04 assets.
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -42,15 +45,15 @@ jobs:
         # images are supported without the action rejecting them.
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.1'
+          ruby-version: '3.4'
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-          cache-version: 0 # Increment this number if you need to re-download cached gems
+          cache-version: 1 # Increment this number if you need to re-download cached gems
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        run: bundle exec jekyll build --trace --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
       - name: Upload artifact
@@ -59,6 +62,9 @@ jobs:
 
   # Deployment job
   deploy:
+    # Only ever publish from main. A workflow_dispatch on some other branch must
+    # build (to validate) without touching the live site.
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
