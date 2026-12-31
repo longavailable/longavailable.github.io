@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "released_at": "2026-12-30T23:10:40+08:00",
+  "released_at": "2026-12-31T16:57:46+08:00",
   "components": {
     "backend": "1.8.29",
-    "frontend": "1.10.3",
+    "frontend": "1.10.4",
     "worker": "1.7.2",
     "translator": "1.2.3"
   }
